@@ -37,27 +37,49 @@
     .nav-links a:hover { color: var(--blue-600); }
     .nav-links a:hover::after { width: 100%; }
 
+    /* -------------------- */
     /* 1. HERO */
-    .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(180deg, #e6f7ff 0%, #f8fcff 100%); padding: 140px 0 60px; }
-    .hero-content { position: relative; z-index: 20; text-align: center; color: var(--blue-900); padding: 0 40px; display: flex; flex-direction: column; align-items: center; max-width: 800px; }
+    /* -------------------- */
+    .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(180deg, #e6f7ff 0%, #f8fcff 100%); padding: 100px 0 60px; }
     
-    .hero-photo-frame { width: 320px; aspect-ratio: 3 / 4; border: 6px solid white; border-radius: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--blue-500); font-size: 16px; font-weight: 600; margin-bottom: 40px; background: rgba(255, 255, 255, 0.6); box-shadow: 0 20px 40px rgba(24, 144, 255, 0.15); overflow: hidden; position: relative; transition: all 0.3s; }
-    .hero-photo-frame:hover { transform: translateY(-5px); box-shadow: 0 24px 48px rgba(24, 144, 255, 0.25); }
-    .hero-photo-frame img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; }
+    .hero-content { position: relative; z-index: 20; text-align: center; color: var(--blue-900); padding: 0 20px; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 900px; }
+    
+    /* 主照片容器 */
+    .hero-photo-container {
+      position: relative;
+      width: 320px;
+      margin: 0 auto 40px; /* 居中 */
+    }
 
-    /* 🌟 修改这里：去掉了圆圈和边框，让 photo3 自然露出 */
+    /* Q版头像：绝对定位，悬挂在主照片的左侧 */
     .hero-avatar { 
       position: absolute; 
-      top: 100px; 
-      left: 8%; 
-      width: 200px; /* 稍微放大一点，更生动 */
+      top: 50%; /* 垂直居中对齐主照片 */
+      left: -190px; /* 向左偏移，紧贴主照片左侧 */
+      transform: translateY(-50%);
+      width: 170px; 
       height: auto; 
       z-index: 25; 
-      transform: rotate(-5deg); 
       transition: transform 0.3s; 
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
     }
-    .hero-avatar:hover { transform: rotate(0deg) scale(1.05); }
-    .hero-avatar img { width: 100%; height: 100%; object-fit: contain; } /* contain 保证图片不被裁切 */
+    .hero-avatar:hover { transform: translateY(-50%) scale(1.05) rotate(-5deg); }
+    .hero-avatar img { width: 100%; height: auto; object-fit: contain; display: block; }
+
+    /* 主照片 */
+    .hero-photo-frame { 
+      width: 100%; 
+      aspect-ratio: 3 / 4; 
+      border: 6px solid white; 
+      border-radius: 32px; 
+      background: rgba(255, 255, 255, 0.6); 
+      box-shadow: 0 20px 40px rgba(24, 144, 255, 0.15); 
+      overflow: hidden; 
+      position: relative; 
+      transition: all 0.3s; 
+    }
+    .hero-photo-frame:hover { transform: translateY(-5px); box-shadow: 0 24px 48px rgba(24, 144, 255, 0.25); }
+    .hero-photo-frame img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; }
 
     .hero-greeting { font-size: 22px; color: #5a7184; margin-bottom: 12px; font-weight: 500; }
     .hero-name-wrapper { position: relative; margin-bottom: 24px; }
@@ -72,29 +94,96 @@
     .btn-outline { background: white; color: var(--blue-500); font-weight: 700; font-size: 18px; padding: 16px 48px; border-radius: 60px; text-decoration: none; transition: all 0.3s; border: 2px solid var(--blue-200); cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05); }
     .btn-outline:hover { background: var(--blue-50); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08); border-color: var(--blue-400); }
 
+    /* -------------------- */
     /* 2. 圆形图 */
-    .about-section { background: linear-gradient(180deg, #f8fcff 0%, #e6f7ff 100%); padding: 100px 0; }
-    .circle-map-wrapper { position: relative; max-width: 1200px; margin: 0 auto; padding: 40px 20px; min-height: 750px; display: flex; align-items: center; justify-content: center; }
-    .center-person { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 220px; height: 220px; background: var(--blue-500); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; z-index: 10; box-shadow: 0 0 0 12px rgba(24, 144, 255, 0.15), 0 20px 40px rgba(0, 0, 0, 0.1); border: 4px solid white; text-align: center; transition: transform 0.3s; overflow: hidden; }
-    .center-person:hover { transform: translate(-50%, -50%) scale(1.03); }
-    .center-person h3 { font-size: 36px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 4px; font-family: 'Space Grotesk', sans-serif; z-index: 2; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
-    .center-person p { font-size: 15px; opacity: 0.9; font-weight: 500; z-index: 2; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+    /* -------------------- */
+    .about-section { background: linear-gradient(180deg, #f8fcff 0%, #e6f7ff 100%); padding: 80px 0 100px; }
+    
+    .orbit-container {
+      position: relative;
+      width: 440px; 
+      height: 440px;
+      margin: 30px auto 0; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-    .circle-node { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 150px; height: 150px; border-radius: 50%; background: white; box-shadow: var(--shadow-md); border: 3px solid white; color: var(--blue-800); font-weight: 600; text-align: center; padding: 12px; cursor: pointer; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease; }
-    .circle-node:hover { transform: scale(1.15) translateY(-8px); box-shadow: 0 24px 48px rgba(24, 144, 255, 0.25), 0 0 0 10px rgba(255, 255, 255, 0.2); border-color: var(--blue-200); z-index: 15; }
-    .circle-node .emoji { font-size: 38px; margin-bottom: 6px; line-height: 1; transition: transform 0.4s; }
-    .circle-node:hover .emoji { transform: scale(1.1) rotate(5deg); }
-    .circle-node .label { font-size: 16px; font-weight: 700; line-height: 1.2; }
-    .circle-node .sub { font-size: 12px; color: var(--text-soft); margin-top: 4px; font-weight: 500; }
+    .orbit-track {
+      position: absolute;
+      top: 10%;
+      left: 10%;
+      width: 80%;
+      height: 80%;
+      border: 2px dashed rgba(24, 144, 255, 0.3);
+      border-radius: 50%;
+      z-index: 1;
+    }
 
-    .node-baking { top: 6%; left: 15%; background: var(--peach); }
-    .node-hiking { top: 6%; right: 15%; background: var(--mint); }
-    .node-photography { top: 40%; left: 2%; background: var(--lavender); }
-    .node-music { top: 40%; right: 2%; background: var(--lemon); }
-    .node-travel { bottom: 6%; left: 15%; background: var(--pink); }
-    .node-reading { bottom: 6%; right: 15%; background: var(--blue-100); }
-    .node-sports { bottom: -2%; left: 50%; transform: translateX(-50%); background: #ffe7ba; }
-    .node-design { top: -2%; left: 50%; transform: translateX(-50%); background: var(--blue-50); }
+    .center-person { 
+      position: relative; 
+      width: 130px; 
+      height: 130px; 
+      background: var(--blue-500); 
+      border-radius: 50%; 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      justify-content: center; 
+      color: white; 
+      z-index: 10; 
+      box-shadow: 0 0 0 10px rgba(24, 144, 255, 0.15), 0 10px 20px rgba(0, 0, 0, 0.1); 
+      border: 4px solid white; 
+      text-align: center; 
+      transition: transform 0.3s; 
+    }
+    .center-person:hover { transform: scale(1.05); }
+    .center-person h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; z-index: 2; }
+    .center-person p { font-size: 12px; opacity: 0.9; font-weight: 500; z-index: 2; }
+
+    .orbit-node-wrapper {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .circle-node { 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      justify-content: center; 
+      width: 85px; 
+      height: 85px; 
+      border-radius: 50%; 
+      background: white; 
+      box-shadow: var(--shadow-md); 
+      border: 3px solid white; 
+      color: var(--blue-800); 
+      font-weight: 600; 
+      text-align: center; 
+      cursor: pointer;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .orbit-node-wrapper:hover .circle-node { 
+      box-shadow: 0 10px 30px rgba(24, 144, 255, 0.35), 0 0 0 10px rgba(255, 255, 255, 0.4); 
+      border-color: var(--blue-200); 
+    }
+    
+    .circle-node .emoji { font-size: 22px; margin-bottom: 2px; line-height: 1; }
+    .circle-node .label { font-size: 12px; font-weight: 700; line-height: 1.2; }
+
+    .node-baking .circle-node { background: var(--peach); }
+    .node-hiking .circle-node { background: var(--mint); }
+    .node-photography .circle-node { background: var(--lavender); }
+    .node-music .circle-node { background: var(--lemon); }
+    .node-travel .circle-node { background: var(--pink); }
+    .node-reading .circle-node { background: var(--blue-100); }
+    .node-sports .circle-node { background: #ffe7ba; }
+    .node-design .circle-node { background: var(--blue-50); }
 
     /* 3. 兴趣详细介绍 */
     .hobbies-section { background: #ffffff; padding: 100px 0; }
@@ -179,30 +268,52 @@
     .contact-method:hover { background: var(--blue-500); color: white; border-color: var(--blue-500); transform: translateY(-4px); box-shadow: 0 12px 24px rgba(24, 144, 255, 0.25); }
     .footer-note { position: absolute; bottom: 32px; left: 0; width: 100%; text-align: center; color: var(--blue-600); font-size: 14px; letter-spacing: 0.5px; opacity: 0.7; }
 
+    /* 响应式调整 */
     @media (max-width: 1200px) {
       .hero-name { font-size: 48px; }
       .projects-grid { grid-template-columns: 1fr; }
       .strengths-grid { grid-template-columns: repeat(2, 1fr); }
       .contact-content h2 { font-size: 48px; }
-      .circle-map-wrapper { transform: scale(0.9); }
       .contact-photo-slot { width: 220px; height: 220px; }
       .contact-illustration { width: 120px; right: -140px; }
-      .hero-avatar { width: 150px; top: 80px; left: 5%; }
+      .hero-avatar { width: 140px; left: -160px; }
+      .hero-photo-container { width: 280px; }
     }
+
     @media (max-width: 900px) {
       .contact-text-area { flex-direction: column; gap: 20px; }
       .contact-illustration { position: relative; right: auto; top: auto; transform: none; margin: 20px auto 0; width: 140px; animation: float-mobile 3s ease-in-out infinite; }
       @keyframes float-mobile { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
     }
+
     @media (max-width: 768px) {
-      .hero-photo-frame { width: 280px; }
       .nav-links { display: none; }
       .container { padding: 0 24px; }
-      .circle-map-wrapper { transform: scale(0.65); min-height: 550px; }
       .strengths-grid { grid-template-columns: 1fr; }
       .hero-buttons { flex-direction: column; width: 100%; max-width: 300px; }
       .btn-primary, .btn-outline { width: 100%; text-align: center; justify-content: center; }
-      .hero-avatar { width: 100px; top: 70px; left: 4%; }
+      
+      /* 手机端，Q版头像贴着主照片左边 */
+      .hero-photo-container { width: 220px; }
+      .hero-avatar { width: 90px; left: -100px; }
+
+      .orbit-container {
+        width: 320px;
+        height: 320px;
+      }
+      .center-person {
+        width: 100px;
+        height: 100px;
+      }
+      .center-person h3 { font-size: 16px; }
+      .center-person p { font-size: 9px; }
+      
+      .circle-node {
+        width: 65px;
+        height: 65px;
+      }
+      .circle-node .emoji { font-size: 18px; margin-bottom: 2px; }
+      .circle-node .label { font-size: 10px; }
     }
   </style>
 </head>
@@ -236,16 +347,16 @@
 
       return (
         <section className="hero">
-          
-          {/* 这里自然露出了，去掉了圆圈 */}
-          <div className="hero-avatar">
-            <img src="photo3.png" alt="Q版头像" />
-          </div>
-
           <div className="hero-content">
             
-            <div className="hero-photo-frame">
-              <img src="photo1.jpg" alt="个人照片" />
+            {/* 主照片居中，Q版头像作为独立元素绝对定位在它左侧 */}
+            <div className="hero-photo-container">
+              <div className="hero-avatar">
+                <img src="photo3.png" alt="Q版头像" />
+              </div>
+              <div className="hero-photo-frame">
+                <img src="photo1.jpg" alt="个人照片" />
+              </div>
             </div>
 
             <div className="hero-greeting">你好呀，我是</div>
@@ -269,23 +380,30 @@
                 联系我
               </a>
             </div>
-
           </div>
         </section>
       );
     };
 
     const About = () => {
+      const radius = 125; 
+      
       const nodes = [
-        { emoji: '🍰', label: '烘焙', sub: '甜品大师', className: 'node-baking' },
-        { emoji: '⛰️', label: '徒步', sub: '自然生长', className: 'node-hiking' },
-        { emoji: '📸', label: '旅拍', sub: '定格美好', className: 'node-photography' },
-        { emoji: '🎵', label: '音乐', sub: '网易云常驻', className: 'node-music' },
-        { emoji: '✈️', label: '旅行', sub: '探索世界', className: 'node-travel' },
-        { emoji: '📚', label: '阅读', sub: '人文哲学', className: 'node-reading' },
-        { emoji: '🏃', label: '运动', sub: '骑行爱好者', className: 'node-sports' },
-        { emoji: '🎨', label: '设计', sub: '创意爱好者', className: 'node-design' },
-      ];
+        { emoji: '🎨', label: '设计', sub: '创意爱好者', className: 'node-design' }, 
+        { emoji: '🎵', label: '音乐', sub: '网易云常驻', className: 'node-music' }, 
+        { emoji: '✈️', label: '旅行', sub: '探索世界', className: 'node-travel' }, 
+        { emoji: '🍰', label: '烘焙', sub: '甜品大师', className: 'node-baking' }, 
+        { emoji: '📚', label: '阅读', sub: '人文哲学', className: 'node-reading' }, 
+        { emoji: '🏃', label: '运动', sub: '骑行爱好者', className: 'node-sports' }, 
+        { emoji: '⛰️', label: '徒步', sub: '自然生长', className: 'node-hiking' }, 
+        { emoji: '📸', label: '旅拍', sub: '定格美好', className: 'node-photography' }, 
+      ].map((node, index) => {
+        const angle = (index * 45 - 90) * (Math.PI / 180);
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+        
+        return { ...node, x, y };
+      });
 
       return (
         <section id="about" className="about-section">
@@ -294,16 +412,25 @@
               <h2>🌻 关于我</h2>
               <p>一个兴趣广泛、热爱生活的湘大大一学生</p>
             </div>
-            <div className="circle-map-wrapper">
+            
+            <div className="orbit-container">
+              <div className="orbit-track"></div>
+              
               <div className="center-person">
                 <h3>刘姝含</h3>
                 <p>湘潭大学 · 大一</p>
               </div>
+
               {nodes.map((node, index) => (
-                <div key={index} className={`circle-node ${node.className}`}>
-                  <span className="emoji">{node.emoji}</span>
-                  <span className="label">{node.label}</span>
-                  <span className="sub">{node.sub}</span>
+                <div 
+                  key={index} 
+                  className={`orbit-node-wrapper ${node.className}`}
+                  style={{ transform: `translate(calc(-50% + ${node.x}px), calc(-50% + ${node.y}px))` }}
+                >
+                  <div className="circle-node">
+                    <span className="emoji">{node.emoji}</span>
+                    <span className="label">{node.label}</span>
+                  </div>
                 </div>
               ))}
             </div>
@@ -369,7 +496,7 @@
         {
           title: "WowLand团队成员",
           desc: "抖音校园负责人之一，为湘大学子提供探索平台，参与策划多场校园活动。",
-          tags: ["微信小程序", "AR", "云开发"],
+          tags: ["抖音校园", "AI创变"], // 已经修改为你的要求
           type: "carousel",
           images: [
             "photo4.jpg",
@@ -395,7 +522,6 @@
             <div className="projects-grid">
               {activities.map((project, index) => (
                 <div className="project-card" key={index}>
-                  
                   {project.type === 'carousel' ? (
                     <ImageCarousel images={project.images} />
                   ) : (
@@ -467,7 +593,7 @@
               📧 邮箱: lishui_0710258@qq.com
             </a>
             <a href="#" className="contact-method" onClick={(e) => e.preventDefault()}>
-              💬 微信: LIUSs00088
+              💬 微信: LlLlSs00088
             </a>
             <a href="#" className="contact-method" onClick={(e) => e.preventDefault()}>
               🎵 抖音: 40992317656
