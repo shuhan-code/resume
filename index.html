@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>湘大 · 刘姝含 · 个人作品集</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', 'Space Grotesk', sans-serif; background-color: #f8fcff; color: #1a2e44; line-height: 1.5; overflow-x: hidden; }
+
+    :root {
+      --blue-50: #e6f7ff; --blue-100: #bae7ff; --blue-200: #91d5ff; --blue-300: #69c0ff;
+      --blue-400: #40a9ff; --blue-500: #1890ff; --blue-600: #096dd9; --blue-700: #0050b3;
+      --blue-800: #003a8c; --blue-900: #002766;
+      --mint: #b5f5ec; --peach: #ffd8bf; --lavender: #efdbff; --lemon: #fff1b8; --pink: #ffccc7;
+      --shadow-sm: 0 4px 12px rgba(24, 144, 255, 0.08); --shadow-md: 0 12px 28px rgba(24, 144, 255, 0.12);
+      --shadow-lg: 0 20px 40px rgba(24, 144, 255, 0.18); --shadow-bright: 0 8px 24px rgba(64, 169, 255, 0.25);
+      --radius-lg: 32px; --radius-md: 24px;
+    }
+
+    .container { max-width: 1700px; margin: 0 auto; padding: 0 40px; }
+    section { padding: 100px 0; }
+
+    /* 导航栏 */
+    .navbar { position: absolute; top: 0; left: 0; width: 100%; z-index: 100; padding: 24px 0; backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.15); }
+    .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1700px; margin: 0 auto; padding: 0 40px; }
+    .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.5px; color: var(--blue-900); text-shadow: 0 2px 12px rgba(255, 255, 255, 0.5); }
+    .logo span { color: var(--blue-600); margin: 0 4px; }
+    .nav-links { display: flex; gap: 48px; list-style: none; }
+    .nav-links a { color: var(--blue-800); text-decoration: none; font-weight: 700; font-size: 16px; transition: color 0.2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 3px; background: linear-gradient(90deg, var(--blue-500), var(--mint)); border-radius: 4px; transition: width 0.25s ease; }
+    .nav-links a:hover { color: var(--blue-600); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* 1. HERO */
+    .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(180deg, #e6f7ff 0%, #f8fcff 100%); padding: 140px 0 60px; }
+    .hero-content { position: relative; z-index: 20; text-align: center; color: var(--blue-900); padding: 0 40px; display: flex; flex-direction: column; align-items: center; max-width: 800px; }
+    
+    .hero-photo-frame { width: 320px; aspect-ratio: 3 / 4; border: 6px solid white; border-radius: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--blue-500); font-size: 16px; font-weight: 600; margin-bottom: 40px; background: rgba(255, 255, 255, 0.6); box-shadow: 0 20px 40px rgba(24, 144, 255, 0.15); overflow: hidden; position: relative; transition: all 0.3s; }
+    .hero-photo-frame:hover { transform: translateY(-5px); box-shadow: 0 24px 48px rgba(24, 144, 255, 0.25); }
+    .hero-photo-frame img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; }
+
+    /* 🌟 修改这里：去掉了圆圈和边框，让 photo3 自然露出 */
+    .hero-avatar { 
+      position: absolute; 
+      top: 100px; 
+      left: 8%; 
+      width: 200px; /* 稍微放大一点，更生动 */
+      height: auto; 
+      z-index: 25; 
+      transform: rotate(-5deg); 
+      transition: transform 0.3s; 
+    }
+    .hero-avatar:hover { transform: rotate(0deg) scale(1.05); }
+    .hero-avatar img { width: 100%; height: 100%; object-fit: contain; } /* contain 保证图片不被裁切 */
+
+    .hero-greeting { font-size: 22px; color: #5a7184; margin-bottom: 12px; font-weight: 500; }
+    .hero-name-wrapper { position: relative; margin-bottom: 24px; }
+    .hero-name { font-size: 56px; font-weight: 800; color: #1a2e44; letter-spacing: 2px; position: relative; z-index: 2; }
+    .hero-name-highlight { position: absolute; bottom: 8px; left: -5%; width: 110%; height: 24px; background: #ffe58f; z-index: 1; transform: skewX(-15deg); opacity: 0.8; }
+    .hero-subtitle { font-size: 24px; color: var(--blue-500); font-weight: 700; margin-bottom: 32px; letter-spacing: 1px; }
+    .hero-description { font-size: 18px; color: #5a7184; line-height: 1.8; max-width: 600px; margin-bottom: 48px; }
+    
+    .hero-buttons { display: flex; gap: 24px; }
+    .btn-primary { background: var(--blue-500); color: white; font-weight: 700; font-size: 18px; padding: 16px 48px; border-radius: 60px; text-decoration: none; transition: all 0.3s; border: none; cursor: pointer; box-shadow: 0 8px 24px rgba(24, 144, 255, 0.3); }
+    .btn-primary:hover { background: var(--blue-600); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(24, 144, 255, 0.5); }
+    .btn-outline { background: white; color: var(--blue-500); font-weight: 700; font-size: 18px; padding: 16px 48px; border-radius: 60px; text-decoration: none; transition: all 0.3s; border: 2px solid var(--blue-200); cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05); }
+    .btn-outline:hover { background: var(--blue-50); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08); border-color: var(--blue-400); }
+
+    /* 2. 圆形图 */
+    .about-section { background: linear-gradient(180deg, #f8fcff 0%, #e6f7ff 100%); padding: 100px 0; }
+    .circle-map-wrapper { position: relative; max-width: 1200px; margin: 0 auto; padding: 40px 20px; min-height: 750px; display: flex; align-items: center; justify-content: center; }
+    .center-person { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 220px; height: 220px; background: var(--blue-500); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; z-index: 10; box-shadow: 0 0 0 12px rgba(24, 144, 255, 0.15), 0 20px 40px rgba(0, 0, 0, 0.1); border: 4px solid white; text-align: center; transition: transform 0.3s; overflow: hidden; }
+    .center-person:hover { transform: translate(-50%, -50%) scale(1.03); }
+    .center-person h3 { font-size: 36px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 4px; font-family: 'Space Grotesk', sans-serif; z-index: 2; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+    .center-person p { font-size: 15px; opacity: 0.9; font-weight: 500; z-index: 2; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+
+    .circle-node { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 150px; height: 150px; border-radius: 50%; background: white; box-shadow: var(--shadow-md); border: 3px solid white; color: var(--blue-800); font-weight: 600; text-align: center; padding: 12px; cursor: pointer; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease; }
+    .circle-node:hover { transform: scale(1.15) translateY(-8px); box-shadow: 0 24px 48px rgba(24, 144, 255, 0.25), 0 0 0 10px rgba(255, 255, 255, 0.2); border-color: var(--blue-200); z-index: 15; }
+    .circle-node .emoji { font-size: 38px; margin-bottom: 6px; line-height: 1; transition: transform 0.4s; }
+    .circle-node:hover .emoji { transform: scale(1.1) rotate(5deg); }
+    .circle-node .label { font-size: 16px; font-weight: 700; line-height: 1.2; }
+    .circle-node .sub { font-size: 12px; color: var(--text-soft); margin-top: 4px; font-weight: 500; }
+
+    .node-baking { top: 6%; left: 15%; background: var(--peach); }
+    .node-hiking { top: 6%; right: 15%; background: var(--mint); }
+    .node-photography { top: 40%; left: 2%; background: var(--lavender); }
+    .node-music { top: 40%; right: 2%; background: var(--lemon); }
+    .node-travel { bottom: 6%; left: 15%; background: var(--pink); }
+    .node-reading { bottom: 6%; right: 15%; background: var(--blue-100); }
+    .node-sports { bottom: -2%; left: 50%; transform: translateX(-50%); background: #ffe7ba; }
+    .node-design { top: -2%; left: 50%; transform: translateX(-50%); background: var(--blue-50); }
+
+    /* 3. 兴趣详细介绍 */
+    .hobbies-section { background: #ffffff; padding: 100px 0; }
+    .hobbies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; margin-top: 50px; }
+    .hobby-card { background: #f8fcff; border-radius: 24px; padding: 30px; box-shadow: var(--shadow-sm); border: 1px solid rgba(24, 144, 255, 0.08); transition: all 0.3s; display: flex; flex-direction: column; gap: 16px; }
+    .hobby-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); background: white; border-color: var(--blue-200); }
+    .hobby-card-header { display: flex; align-items: center; gap: 16px; }
+    .hobby-icon { font-size: 40px; background: white; width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .hobby-card h3 { font-size: 22px; font-weight: 700; color: var(--blue-900); }
+    .hobby-card p { color: var(--text-soft); font-size: 15px; line-height: 1.6; }
+
+    /* 4. 参与活动 */
+    .projects-section { background: #f0f7ff; padding: 100px 0; }
+    .section-header { text-align: center; margin-bottom: 72px; }
+    .section-header h2 { font-size: 48px; font-weight: 700; color: var(--blue-900); letter-spacing: -1px; margin-bottom: 16px; }
+    .section-header p { font-size: 18px; color: var(--text-soft); max-width: 600px; margin: 0 auto; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+    .project-card { background: white; border-radius: var(--radius-lg); padding: 24px; transition: all 0.35s ease; box-shadow: var(--shadow-sm); border: 1px solid rgba(24, 144, 255, 0.1); overflow: hidden; display: flex; flex-direction: column; }
+    .project-card:hover { transform: translateY(-12px); box-shadow: var(--shadow-lg); border-color: var(--blue-200); }
+    
+    .project-image-carousel { width: 100%; aspect-ratio: 16/9; border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 8px 16px rgba(24, 144, 255, 0.1); margin-bottom: 24px; position: relative; background: var(--blue-100); }
+    .carousel-track { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .carousel-image { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+    .carousel-indicator { position: absolute; bottom: 12px; left: 0; width: 100%; display: flex; justify-content: center; gap: 8px; z-index: 2; }
+    .carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.5); }
+    .carousel-dot.active { background: white; width: 20px; border-radius: 4px; }
+
+    .project-image-single { width: 100%; aspect-ratio: 16/9; border-radius: var(--radius-md); background: linear-gradient(145deg, var(--blue-100), var(--blue-400)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 20px; margin-bottom: 24px; overflow: hidden; box-shadow: 0 8px 16px rgba(24, 144, 255, 0.1); position: relative; }
+    .project-image-single img { width: 100%; height: 100%; object-fit: cover; }
+
+    .project-card h3 { font-size: 24px; font-weight: 700; color: var(--blue-900); margin-bottom: 12px; }
+    .project-card .project-tags { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .project-tag { background: var(--blue-50); padding: 6px 18px; border-radius: 100px; font-size: 14px; font-weight: 600; color: var(--blue-700); border: 1px solid rgba(24, 144, 255, 0.1); }
+    .project-card p { color: var(--text-soft); font-size: 16px; line-height: 1.6; flex-grow: 1; }
+
+    /* 5. 个人优势 */
+    .strengths-section { background: linear-gradient(180deg, var(--blue-50) 0%, var(--blue-100) 100%); padding: 100px 0; }
+    .strengths-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+    .strength-card { background: white; border-radius: var(--radius-lg); padding: 40px 24px; text-align: center; box-shadow: var(--shadow-sm); transition: all 0.3s; border: 1px solid rgba(255, 255, 255, 0.8); backdrop-filter: blur(4px); }
+    .strength-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); background: var(--blue-400); color: white; }
+    .strength-card:hover .strength-icon, .strength-card:hover h3, .strength-card:hover p { color: white; }
+    .strength-icon { font-size: 48px; margin-bottom: 20px; color: var(--blue-500); transition: color 0.3s; }
+    .strength-card h3 { font-size: 22px; font-weight: 700; margin-bottom: 12px; color: var(--blue-900); transition: color 0.3s; }
+    .strength-card p { font-size: 15px; color: var(--text-soft); line-height: 1.6; transition: color 0.3s; }
+
+    /* 6. 底部联系方式 */
+    .contact-section { min-height: 100vh; background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 50%, #91d5ff 100%); display: flex; align-items: center; justify-content: center; text-align: center; color: var(--blue-900); position: relative; overflow: hidden; padding: 100px 0; }
+    .contact-content { position: relative; z-index: 10; max-width: 1000px; padding: 0 40px; display: flex; flex-direction: column; align-items: center; }
+    
+    .contact-photo-slot { width: 280px; height: 280px; border-radius: 50%; border: 4px dashed var(--blue-300); background: rgba(255,255,255,0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--blue-600); font-weight: 600; margin-bottom: 40px; overflow: hidden; position: relative; box-shadow: var(--shadow-md); transition: all 0.3s; }
+    .contact-photo-slot:hover { border-color: var(--blue-500); transform: scale(1.02); background: white; }
+    .contact-photo-slot img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; }
+
+    .contact-text-area {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+    }
+    .contact-content h2 { font-size: 64px; font-weight: 700; letter-spacing: -2px; line-height: 1.1; color: var(--blue-800); margin: 0; }
+    
+    .contact-illustration { 
+      position: absolute; 
+      right: -180px; 
+      top: 50%;
+      transform: translateY(-50%);
+      width: 160px; 
+      height: auto; 
+      object-fit: contain; 
+      animation: float 3s ease-in-out infinite; 
+    }
+    
+    @keyframes float { 
+      0% { transform: translateY(-50%); } 
+      50% { transform: translateY(calc(-50% - 12px)); } 
+      100% { transform: translateY(-50%); } 
+    }
+
+    .contact-content p { font-size: 20px; opacity: 0.8; margin-bottom: 48px; color: var(--blue-700); }
+    .contact-methods { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+    .contact-method { background: white; border: 1.5px solid var(--blue-200); padding: 16px 36px; border-radius: 100px; color: var(--blue-700); text-decoration: none; font-weight: 600; font-size: 18px; display: flex; align-items: center; gap: 12px; transition: all 0.3s; box-shadow: var(--shadow-sm); }
+    .contact-method:hover { background: var(--blue-500); color: white; border-color: var(--blue-500); transform: translateY(-4px); box-shadow: 0 12px 24px rgba(24, 144, 255, 0.25); }
+    .footer-note { position: absolute; bottom: 32px; left: 0; width: 100%; text-align: center; color: var(--blue-600); font-size: 14px; letter-spacing: 0.5px; opacity: 0.7; }
+
+    @media (max-width: 1200px) {
+      .hero-name { font-size: 48px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .strengths-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-content h2 { font-size: 48px; }
+      .circle-map-wrapper { transform: scale(0.9); }
+      .contact-photo-slot { width: 220px; height: 220px; }
+      .contact-illustration { width: 120px; right: -140px; }
+      .hero-avatar { width: 150px; top: 80px; left: 5%; }
+    }
+    @media (max-width: 900px) {
+      .contact-text-area { flex-direction: column; gap: 20px; }
+      .contact-illustration { position: relative; right: auto; top: auto; transform: none; margin: 20px auto 0; width: 140px; animation: float-mobile 3s ease-in-out infinite; }
+      @keyframes float-mobile { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+    }
+    @media (max-width: 768px) {
+      .hero-photo-frame { width: 280px; }
+      .nav-links { display: none; }
+      .container { padding: 0 24px; }
+      .circle-map-wrapper { transform: scale(0.65); min-height: 550px; }
+      .strengths-grid { grid-template-columns: 1fr; }
+      .hero-buttons { flex-direction: column; width: 100%; max-width: 300px; }
+      .btn-primary, .btn-outline { width: 100%; text-align: center; justify-content: center; }
+      .hero-avatar { width: 100px; top: 70px; left: 4%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const Navbar = () => (
+      <nav className="navbar">
+        <div className="nav-container">
+          <div className="logo">湘大<span>·</span>刘姝含</div>
+          <ul className="nav-links">
+            <li><a href="#about">经历</a></li>
+            <li><a href="#hobbies">爱好</a></li>
+            <li><a href="#projects">活动</a></li>
+            <li><a href="#strengths">优势</a></li>
+            <li><a href="#contact">联系</a></li>
+          </ul>
+        </div>
+      </nav>
+    );
+
+    const Hero = () => {
+      const handleScroll = (e, targetId) => {
+        e.preventDefault();
+        const element = document.getElementById(targetId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      };
+
+      return (
+        <section className="hero">
+          
+          {/* 这里自然露出了，去掉了圆圈 */}
+          <div className="hero-avatar">
+            <img src="photo3.png" alt="Q版头像" />
+          </div>
+
+          <div className="hero-content">
+            
+            <div className="hero-photo-frame">
+              <img src="photo1.jpg" alt="个人照片" />
+            </div>
+
+            <div className="hero-greeting">你好呀，我是</div>
+            
+            <div className="hero-name-wrapper">
+              <div className="hero-name">刘姝含</div>
+              <div className="hero-name-highlight"></div>
+            </div>
+
+            <div className="hero-subtitle">湘潭大学 · 大一在读</div>
+
+            <div className="hero-description">
+              喜欢一切美好的事物，享受向上成长的感觉，致力于成为一个于人于己都柔软但不失锋芒的人。
+            </div>
+
+            <div className="hero-buttons">
+              <a href="#about" className="btn-primary" onClick={(e) => handleScroll(e, 'about')}>
+                走进我
+              </a>
+              <a href="#contact" className="btn-outline" onClick={(e) => handleScroll(e, 'contact')}>
+                联系我
+              </a>
+            </div>
+
+          </div>
+        </section>
+      );
+    };
+
+    const About = () => {
+      const nodes = [
+        { emoji: '🍰', label: '烘焙', sub: '甜品大师', className: 'node-baking' },
+        { emoji: '⛰️', label: '徒步', sub: '自然生长', className: 'node-hiking' },
+        { emoji: '📸', label: '旅拍', sub: '定格美好', className: 'node-photography' },
+        { emoji: '🎵', label: '音乐', sub: '网易云常驻', className: 'node-music' },
+        { emoji: '✈️', label: '旅行', sub: '探索世界', className: 'node-travel' },
+        { emoji: '📚', label: '阅读', sub: '人文哲学', className: 'node-reading' },
+        { emoji: '🏃', label: '运动', sub: '骑行爱好者', className: 'node-sports' },
+        { emoji: '🎨', label: '设计', sub: '创意爱好者', className: 'node-design' },
+      ];
+
+      return (
+        <section id="about" className="about-section">
+          <div className="container">
+            <div className="section-header" style={{ marginBottom: '20px' }}>
+              <h2>🌻 关于我</h2>
+              <p>一个兴趣广泛、热爱生活的湘大大一学生</p>
+            </div>
+            <div className="circle-map-wrapper">
+              <div className="center-person">
+                <h3>刘姝含</h3>
+                <p>湘潭大学 · 大一</p>
+              </div>
+              {nodes.map((node, index) => (
+                <div key={index} className={`circle-node ${node.className}`}>
+                  <span className="emoji">{node.emoji}</span>
+                  <span className="label">{node.label}</span>
+                  <span className="sub">{node.sub}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    const Hobbies = () => {
+      const hobbyDetails = [
+        { icon: '🍰', title: '烘焙甜品', desc: '喜欢在周末尝试各种甜品制作，从简单的曲奇到复杂的戚风蛋糕，享受烤箱里散发出的治愈香气。' },
+        { icon: '⛰️', title: '徒步探险', desc: '热爱大自然，喜欢山川河流和宁静的一切，在行走中感受自然的辽阔。' },
+        { icon: '📸', title: '旅拍记录', desc: '在旅游中酷爱做风格妆造，定格美好瞬间。' },
+        { icon: '🎵', title: '音乐现场', desc: 'Q音重度依赖，喜欢古风与流行音乐。致力于去一场音乐演唱会现场。' },
+        { icon: '✈️', title: '旅行探索', desc: '向往自由，喜欢做攻略去不同的城市体验风土人情，正在努力打卡更多地图板块。' },
+        { icon: '📚', title: '人文阅读', desc: '偏爱哲学与社会学类书籍，阅读让我在快节奏的生活中保持独立思考的能力。' },
+        { icon: '🏃', title: '快乐运动', desc: '喜欢迎着风的感觉。周末喜欢wander。' },
+        { icon: '🎨', title: '创意设计', desc: '喜欢捣鼓各种设计软件，做海报、排版甚至房间的收纳改造，对视觉之美有执着的追求。' },
+      ];
+
+      return (
+        <section id="hobbies" className="hobbies-section">
+          <div className="container">
+            <div className="section-header">
+              <h2>🎈 我的缤纷日常</h2>
+              <p>把上面圆圈的每一个爱好，都展开说说</p>
+            </div>
+            <div className="hobbies-grid">
+              {hobbyDetails.map((hobby, index) => (
+                <div className="hobby-card" key={index}>
+                  <div className="hobby-card-header">
+                    <div className="hobby-icon">{hobby.icon}</div>
+                    <h3>{hobby.title}</h3>
+                  </div>
+                  <p>{hobby.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    const Projects = () => {
+      const ImageCarousel = ({ images }) => {
+        return (
+          <div className="project-image-carousel">
+            <div className="carousel-track">
+              {images.map((img, i) => (
+                <img key={i} className="carousel-image" src={img} alt={`活动图片 ${i + 1}`} />
+              ))}
+            </div>
+            <div className="carousel-indicator">
+              {images.map((_, i) => (
+                <div key={i} className={`carousel-dot ${i === 0 ? 'active' : ''}`}></div>
+              ))}
+            </div>
+          </div>
+        );
+      };
+
+      const activities = [
+        {
+          title: "WowLand团队成员",
+          desc: "抖音校园负责人之一，为湘大学子提供探索平台，参与策划多场校园活动。",
+          tags: ["微信小程序", "AR", "云开发"],
+          type: "carousel",
+          images: [
+            "photo4.jpg",
+            "photo5.jpg"
+          ]
+        },
+        {
+          title: "院级辩论赛 · 四辩手",
+          desc: "在院级比赛中担任四辩手。极具逻辑交锋能力和临场应变能力，最终在团队合作下夺得第三。",
+          tags: ["辩论", "逻辑表达", "团队协作"],
+          type: "single",
+          image: "photo6.jpg"
+        }
+      ];
+
+      return (
+        <section id="projects" className="projects-section">
+          <div className="container">
+            <div className="section-header">
+              <h2>✨ 参与活动</h2>
+              <p>从校园实践到竞技比赛，每一步都算数</p>
+            </div>
+            <div className="projects-grid">
+              {activities.map((project, index) => (
+                <div className="project-card" key={index}>
+                  
+                  {project.type === 'carousel' ? (
+                    <ImageCarousel images={project.images} />
+                  ) : (
+                    <div className="project-image-single">
+                      <img src={project.image} alt={project.title} />
+                    </div>
+                  )}
+
+                  <h3>{project.title}</h3>
+                  <div className="project-tags">
+                    {project.tags.map((tag, i) => (
+                      <span className="project-tag" key={i}>{tag}</span>
+                    ))}
+                  </div>
+                  <p>{project.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    const Strengths = () => {
+      const strengths = [
+        { icon: "💡", title: "设计创意", desc: "喜爱探索各种创意，感知与性格都十分细腻" },
+        { icon: "🧠", title: "担当执行", desc: "应变能力强，能快速应对突发问题并给出较好解决方案" },
+        { icon: "⚡", title: "快速学习", desc: "对新技术的探索充满热情，一周内可上手新框架并完成小项目。" },
+        { icon: "🤝", title: "团队协作", desc: "在课程项目中担任组长，善于沟通与任务分解，共同达成目标。" }
+      ];
+
+      return (
+        <section id="strengths" className="strengths-section">
+          <div className="container">
+            <div className="section-header">
+              <h2>🚀 个人优势</h2>
+              <p>年轻、好奇、行动力 —— 这是我的超能力</p>
+            </div>
+            <div className="strengths-grid">
+              {strengths.map((strength, index) => (
+                <div className="strength-card" key={index}>
+                  <div className="strength-icon">{strength.icon}</div>
+                  <h3>{strength.title}</h3>
+                  <p>{strength.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    const Contact = () => (
+      <section id="contact" className="contact-section">
+        <div className="contact-content">
+          <div className="contact-photo-slot">
+            <img src="photo2.jpg" alt="个人照片" />
+          </div>
+
+          <div className="contact-text-area">
+            <h2>一起创造<br />有趣的事物吧</h2>
+            <img className="contact-illustration" src="photo7.png" alt="Q版插图" />
+          </div>
+
+          <p>我随时欢迎交流、合作或任何创意碰撞</p>
+          
+          <div className="contact-methods">
+            <a href="mailto:lishui_0710258@qq.com" className="contact-method">
+              📧 邮箱: lishui_0710258@qq.com
+            </a>
+            <a href="#" className="contact-method" onClick={(e) => e.preventDefault()}>
+              💬 微信: LIUSs00088
+            </a>
+            <a href="#" className="contact-method" onClick={(e) => e.preventDefault()}>
+              🎵 抖音: 40992317656
+            </a>
+          </div>
+        </div>
+        <div className="footer-note">
+          © 2026 刘姝含 · 湘潭大学 · 保持热爱，奔赴山海
+        </div>
+      </section>
+    );
+
+    const App = () => (
+      <>
+        <Navbar />
+        <Hero />
+        <About />
+        <Hobbies />
+        <Projects />
+        <Strengths />
+        <Contact />
+      </>
+    );
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
